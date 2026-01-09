@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { resumeData } from '@/data/resume';
 import { Menu, X } from 'lucide-react';
@@ -15,20 +15,34 @@ const navLinks = [
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [currentNameIndex, setCurrentNameIndex] = useState(0);
   const { scrollY } = useScroll();
-  
+
+  const names = [
+    resumeData.name.split(' ')[0], // "Seemant"
+    'सीमांत' // Hindi name
+  ];
+
   // Midnight Glass background: #0B0F14 → hsl(210, 30%, 6%)
   const backgroundColor = useTransform(
     scrollY,
     [0, 100],
     ['hsla(210, 30%, 6%, 0)', 'hsla(210, 30%, 6%, 0.95)']
   );
-  
+
   const backdropBlur = useTransform(
     scrollY,
     [0, 100],
     ['blur(0px)', 'blur(20px)']
   );
+
+  // Typewriter effect for name switching
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentNameIndex((prev) => (prev + 1) % names.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,15 +86,28 @@ export const Navigation = () => {
             {/* Logo */}
             <motion.a
               href="#hero"
-              className="text-xl font-display font-bold text-primary neon-glow"
+              className="text-xl font-display font-bold text-primary neon-glow flex items-center gap-2"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#hero');
               }}
               whileHover={{ scale: 1.05 }}
             >
-              {resumeData.name.split(' ')[0]}
-              <span className="text-foreground">.</span>
+              <img className='w-6 h-6' src="indian-flag.png" alt="description" />
+              <div className="relative inline-block min-w-[120px]">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={currentNameIndex}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="inline-block"
+                  >
+                    {names[currentNameIndex]}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </motion.a>
 
             {/* Desktop nav */}
@@ -89,11 +116,10 @@ export const Navigation = () => {
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors relative ${
-                    activeSection === link.href.replace('#', '')
-                      ? 'text-primary'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
+                  className={`text-sm font-medium transition-colors relative ${activeSection === link.href.replace('#', '')
+                    ? 'text-primary'
+                    : 'text-muted-foreground hover:text-foreground'
+                    }`}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(link.href);
@@ -153,11 +179,10 @@ export const Navigation = () => {
               <motion.a
                 key={link.href}
                 href={link.href}
-                className={`block py-3 px-4 rounded-lg text-lg font-medium transition-colors ${
-                  activeSection === link.href.replace('#', '')
-                    ? 'bg-primary/10 text-primary border border-primary/20'
-                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                }`}
+                className={`block py-3 px-4 rounded-lg text-lg font-medium transition-colors ${activeSection === link.href.replace('#', '')
+                  ? 'bg-primary/10 text-primary border border-primary/20'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                  }`}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection(link.href);

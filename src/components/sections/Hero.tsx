@@ -12,10 +12,10 @@ export const Hero = () => {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
       <HeroScene />
-      
+
       {/* Grid overlay */}
       <div className="absolute inset-0 grid-bg opacity-30" />
-      
+
       {/* Gradient overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background pointer-events-none" />
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
@@ -36,7 +36,7 @@ export const Hero = () => {
           >
             Hello, I'm
           </motion.p>
-          
+
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-display font-bold mb-6"
             initial={{ opacity: 0, scale: 0.9 }}
@@ -45,7 +45,7 @@ export const Hero = () => {
           >
             <span className="text-primary neon-glow">{resumeData.name}</span>
           </motion.h1>
-          
+
           <motion.p
             className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
@@ -72,21 +72,18 @@ export const Hero = () => {
             Explore Work
             <ArrowDown size={18} />
           </motion.button>
-          
+
           <motion.a
-            href="#contact"
+            href="Seemant_Kamlapuri.pdf"
+            target="_blank"
             className="btn-outline flex items-center gap-2"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection('contact');
-            }}
           >
             <FileText size={18} />
             View Resume
           </motion.a>
-          
+
           <motion.button
             className="btn-outline flex items-center gap-2"
             onClick={() => scrollToSection('contact')}

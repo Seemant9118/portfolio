@@ -3,9 +3,9 @@ export const resumeData = {
   title: "Frontend Engineer | React & Next.js Specialist",
   phone: "+91 7317414274",
   email: "seemantkamlapuri88@gmail.com",
-  linkedin: "https://linkedin.com/in/seemantkamlapuri",
-  github: "https://github.com/seemantkamlapuri",
-  
+  linkedin: "https://linkedin.com/in/seemant-kamlapuri-b682331b5",
+  github: "https://github.com/seemant9118",
+
   summary: "Passionate Frontend Engineer with expertise in building enterprise-scale web applications using React and Next.js. Proven track record of delivering high-performance solutions, achieving 95% test coverage, and ranking Top 3 in AI Hackathons. Specialized in creating intuitive user experiences with modern tooling.",
 
   education: {
@@ -35,10 +35,75 @@ export const resumeData = {
         "Leveraged TanStack Query & React Table to build highly performant, scalable data workflows with smooth pagination and infinite scroll.",
         "Ranked Top 3 in an internal AI Hackathon, contributing to the design of an AI-enhanced frontend architecture within a 24-hour challenge.",
       ],
-      technologies: ["Next.js", "React.js", "Tailwind CSS", "TanStack (React Query, React Table)", "Radix UI", "shadcn UI", "clsx", "Playwright"],
-      achievements: ["4/5 Client Feedback", "Delivered 20+ Features", "95% Test Coverage", "Top 3 Hackathon Team"],
+      technologies: [
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "TanStack (React Query, React Table)",
+        "Radix UI",
+        "shadcn UI",
+        "clsx",
+        "Playwright",
+      ],
+      achievements: [
+        "4/5 Client Feedback",
+        "Delivered 100+ Features",
+        "95% Test Coverage",
+        "Top 3 Hackathon Team",
+      ],
+    },
+
+    {
+      company: "The Redx Technologies Ltd.",
+      role: "Web Application Developer (Internship)",
+      duration: "Aug 2023 – Sep 2023",
+      location: "Remote",
+      highlights: [
+        "Developed and maintained responsive web application modules using React.js, ensuring cross-browser compatibility and performance optimization.",
+        "Worked on backend integrations using Node.js and Express.js to support RESTful APIs.",
+        "Handled SQL-based database operations, including writing optimized queries for data retrieval and updates.",
+        "Assisted in deploying web applications to production environments, gaining hands-on experience in software deployment workflows.",
+        "Collaborated with senior developers to debug issues and improve application stability and performance.",
+      ],
+      technologies: [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "SQL",
+        "Software Deployment",
+      ],
+      achievements: [
+        "Successfully delivered assigned modules within internship timeline",
+        "Gained hands-on experience in full-stack web development",
+      ],
+    },
+
+    {
+      company: "Skillark Pvt Ltd",
+      role: "Frontend Developer (Internship)",
+      duration: "Apr 2022 – Jun 2022",
+      location: "India",
+      highlights: [
+        "Built responsive and user-friendly UI components using HTML5, CSS, Bootstrap, and JavaScript.",
+        "Developed interactive frontend features using React.js for internal and client-facing projects.",
+        "Translated UI/UX designs into clean, maintainable, and reusable frontend code.",
+        "Collaborated with the team to enhance website performance and visual consistency.",
+        "Gained strong fundamentals in modern frontend development best practices.",
+      ],
+      technologies: [
+        "HTML5",
+        "CSS",
+        "Bootstrap",
+        "JavaScript",
+        "React.js",
+      ],
+      achievements: [
+        "Received Recommendation Letter for Employment",
+        "Recognized for strong frontend fundamentals and learning attitude",
+      ],
     },
   ],
+
 
   projects: [
     {
@@ -50,7 +115,7 @@ export const resumeData = {
         "Manage Posts and Users",
         "Real time Chat feature Integrated",
       ],
-      link: "#",
+      link: "https://github.com/Seemant9118/SK_Media",
     },
     {
       name: "GroShop Ecom",
@@ -61,7 +126,7 @@ export const resumeData = {
         "Manage Products by buying or selling",
         "Add to cart, a real time data manipulation",
       ],
-      link: "#",
+      link: "https://ecom-d57d8.web.app/",
     },
   ],
 

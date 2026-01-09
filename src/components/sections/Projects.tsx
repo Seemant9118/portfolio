@@ -1,7 +1,7 @@
-import { motion, useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
 import { resumeData } from '@/data/resume';
-import { ExternalLink, Github, ChevronRight } from 'lucide-react';
+import { motion, useInView } from 'framer-motion';
+import { ChevronRight, ExternalLink } from 'lucide-react';
+import { useRef, useState } from 'react';
 
 export const Projects = () => {
   const ref = useRef(null);
@@ -11,9 +11,11 @@ export const Projects = () => {
   return (
     <section id="projects" className="relative py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-primary/3 rounded-full blur-3xl" />
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-primary/3 rounded-full blur-3xl pointer-events-none" />
+
+
 
       <div className="container mx-auto px-6" ref={ref}>
         {/* Section header */}
@@ -57,31 +59,26 @@ export const Projects = () => {
                     <motion.h3
                       className="text-2xl font-display font-bold mb-2 transition-colors duration-300"
                       style={{
-                        color: hoveredProject === project.name ? 'hsl(173 58% 56%)' : 'hsl(216 20% 92%)',
+                        color: hoveredProject === project.name ? 'hover:text-primary' : 'text-primary',
                       }}
                     >
                       {project.name}
                     </motion.h3>
                     <p className="text-muted-foreground">{project.description}</p>
                   </div>
-                  
+
                   {/* Links */}
                   <div className="flex gap-2">
                     <motion.a
                       href={project.link}
-                      className="p-2 rounded-lg border border-primary/30 text-muted-foreground hover:text-primary hover:border-primary transition-colors"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="relative z-10 cursor-pointer p-2 rounded-lg border border-primary/30 text-muted-foreground hover:text-primary hover:border-primary transition-colors"
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.95 }}
                     >
                       <ExternalLink size={18} />
-                    </motion.a>
-                    <motion.a
-                      href={project.link}
-                      className="p-2 rounded-lg border border-primary/30 text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-                      whileHover={{ scale: 1.1 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Github size={18} />
                     </motion.a>
                   </div>
                 </div>
@@ -135,7 +132,7 @@ export const Projects = () => {
                   }}
                   transition={{ duration: 0.3 }}
                 />
-                
+
                 {/* Corner accent */}
                 <div className="absolute top-0 right-0 w-20 h-20 overflow-hidden">
                   <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/10 rotate-45" />

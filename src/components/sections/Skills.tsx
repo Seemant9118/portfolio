@@ -3,9 +3,7 @@ import { useRef, useState } from 'react';
 import { resumeData } from '@/data/resume';
 
 const skillCategories = [
-  { key: 'languages', label: 'Languages' },
   { key: 'frameworks', label: 'Frameworks & Tech' },
-  { key: 'tools', label: 'Developer Tools' },
 ] as const;
 
 export const Skills = () => {
@@ -39,7 +37,7 @@ export const Skills = () => {
         </motion.div>
 
         {/* Category tabs */}
-        <motion.div
+        {/* <motion.div
           className="flex flex-wrap justify-center gap-4 mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -49,18 +47,17 @@ export const Skills = () => {
             <motion.button
               key={category.key}
               onClick={() => setActiveCategory(category.key)}
-              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                activeCategory === category.key
+              className={`px-6 py-3 rounded-full font-medium transition-all duration-300 ${activeCategory === category.key
                   ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground border border-border'
-              }`}
+                }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               {category.label}
             </motion.button>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         {/* Skills cloud */}
         <motion.div
@@ -85,7 +82,7 @@ export const Skills = () => {
             >
               <div className="skill-orb px-6 py-4 cursor-default">
                 <span className="text-foreground font-medium relative z-10">{skill}</span>
-                
+
                 {/* Hover glow */}
                 <div className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-md" />
               </div>
@@ -95,7 +92,7 @@ export const Skills = () => {
 
         {/* 3D Skill visualization hint */}
         <motion.div
-          className="mt-20 flex justify-center"
+          className="mt-10 flex justify-center"
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.8 }}
@@ -105,7 +102,7 @@ export const Skills = () => {
             <div className="absolute inset-0 rounded-full border border-primary/20 animate-spin-slow" />
             <div className="absolute inset-4 rounded-full border border-primary/15 animate-spin-slow" style={{ animationDirection: 'reverse', animationDuration: '25s' }} />
             <div className="absolute inset-8 rounded-full border border-primary/10 animate-spin-slow" style={{ animationDuration: '30s' }} />
-            
+
             {/* Center glow */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="w-20 h-20 rounded-full bg-primary/30 opacity-50 blur-xl animate-glow-pulse" />

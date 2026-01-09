@@ -99,7 +99,7 @@ export const Achievements = () => {
                 </div>
                 <div>
                   <h4 className="text-2xl font-display font-bold text-primary neon-glow">Top 3</h4>
-                  <p className="text-muted-foreground">AI Hackathon Rank</p>
+                  <p className="text-muted-foreground">Internal AI Hackathon Rank - Techpix</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">24-hour challenge • AI-enhanced frontend architecture</p>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export const Achievements = () => {
                   <span className="text-2xl">🚀</span>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-display font-bold text-primary neon-glow">20+</h4>
+                  <h4 className="text-2xl font-display font-bold text-primary neon-glow">100+</h4>
                   <p className="text-muted-foreground">Features Delivered</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">Major feature rollouts aligned with client requirements</p>
                 </div>

@@ -17,8 +17,8 @@ export const Contact = () => {
   return (
     <section id="contact" className="relative py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6" ref={ref}>
         {/* Section header */}
@@ -51,7 +51,7 @@ export const Contact = () => {
               {/* Contact links */}
               <div className="space-y-6">
                 <h3 className="text-xl font-display font-bold mb-6">Contact Info</h3>
-                
+
                 {contactLinks.map((link, index) => (
                   <motion.a
                     key={link.label}
@@ -97,19 +97,27 @@ export const Contact = () => {
                 </motion.div>
 
                 {/* Action buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 w-full">
-                  <motion.a
-                    href={`mailto:${resumeData.email}`}
+                <div className="flex flex-col sm:flex-row gap-4 w-full relative z-20">
+                  {/* Send Email */}
+                  <motion.button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = `mailto:${resumeData.email}`;
+                    }}
                     className="btn-primary flex items-center justify-center gap-2 w-full"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
                     <Send size={18} />
                     Send Email
-                  </motion.a>
-                  
+                  </motion.button>
+
+                  {/* Download CV */}
                   <motion.a
-                    href="#"
+                    href="/Seemant_Kamlapuri.pdf"
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn-outline flex items-center justify-center gap-2 w-full"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
