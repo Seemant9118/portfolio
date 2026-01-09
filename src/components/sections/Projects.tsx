@@ -12,8 +12,8 @@ export const Projects = () => {
     <section id="projects" className="relative py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-3xl" />
+      <div className="absolute top-0 left-1/3 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-primary/3 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6" ref={ref}>
         {/* Section header */}
@@ -27,7 +27,7 @@ export const Projects = () => {
             Featured Work
           </span>
           <h2 className="section-heading mt-4">
-            Personal <span className="neon-text">Projects</span>
+            Personal <span className="text-primary neon-glow">Projects</span>
           </h2>
         </motion.div>
 
@@ -55,9 +55,9 @@ export const Projects = () => {
                 <div className="flex justify-between items-start mb-6">
                   <div>
                     <motion.h3
-                      className="text-2xl font-display font-bold mb-2"
-                      animate={{
-                        color: hoveredProject === project.name ? 'hsl(190 95% 55%)' : 'hsl(210 40% 98%)',
+                      className="text-2xl font-display font-bold mb-2 transition-colors duration-300"
+                      style={{
+                        color: hoveredProject === project.name ? 'hsl(173 58% 56%)' : 'hsl(216 20% 92%)',
                       }}
                     >
                       {project.name}
@@ -130,7 +130,7 @@ export const Projects = () => {
                   className="absolute inset-0 rounded-2xl pointer-events-none"
                   animate={{
                     boxShadow: hoveredProject === project.name
-                      ? '0 0 60px hsl(190 95% 55% / 0.2), inset 0 0 60px hsl(190 95% 55% / 0.05)'
+                      ? '0 0 60px hsl(173 58% 56% / 0.15), inset 0 0 60px hsl(173 58% 56% / 0.03)'
                       : '0 0 0px transparent',
                   }}
                   transition={{ duration: 0.3 }}
@@ -138,7 +138,7 @@ export const Projects = () => {
                 
                 {/* Corner accent */}
                 <div className="absolute top-0 right-0 w-20 h-20 overflow-hidden">
-                  <div className="absolute -top-10 -right-10 w-20 h-20 bg-gradient-to-br from-primary/20 to-transparent rotate-45" />
+                  <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/10 rotate-45" />
                 </div>
               </motion.div>
             </motion.div>

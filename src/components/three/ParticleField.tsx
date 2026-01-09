@@ -9,17 +9,22 @@ export const ParticleField = ({ count = 2000 }) => {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     
+    // Electric Cyan: #4FD1C5 → RGB(79, 209, 197)
+    const cyanR = 79 / 255;
+    const cyanG = 209 / 255;
+    const cyanB = 197 / 255;
+    
     for (let i = 0; i < count; i++) {
       const i3 = i * 3;
       positions[i3] = (Math.random() - 0.5) * 50;
       positions[i3 + 1] = (Math.random() - 0.5) * 50;
       positions[i3 + 2] = (Math.random() - 0.5) * 50;
       
-      // Cyan to purple gradient
-      const t = Math.random();
-      colors[i3] = 0.2 + t * 0.5;     // R
-      colors[i3 + 1] = 0.8 - t * 0.3; // G
-      colors[i3 + 2] = 0.9;            // B
+      // Single color with slight variation for depth
+      const variation = 0.8 + Math.random() * 0.4;
+      colors[i3] = cyanR * variation;
+      colors[i3 + 1] = cyanG * variation;
+      colors[i3 + 2] = cyanB * variation;
     }
     
     return { positions, colors };
@@ -52,7 +57,7 @@ export const ParticleField = ({ count = 2000 }) => {
         size={0.05}
         vertexColors
         transparent
-        opacity={0.8}
+        opacity={0.7}
         sizeAttenuation
       />
     </points>

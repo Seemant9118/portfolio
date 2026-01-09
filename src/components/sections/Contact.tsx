@@ -32,7 +32,7 @@ export const Contact = () => {
             Get In Touch
           </span>
           <h2 className="section-heading mt-4">
-            Let's Build <span className="neon-text">Together</span>
+            Let's Build <span className="text-primary neon-glow">Together</span>
           </h2>
           <p className="text-muted-foreground mt-4 max-w-lg mx-auto">
             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
@@ -58,13 +58,13 @@ export const Contact = () => {
                     href={link.href}
                     target={link.href.startsWith('http') ? '_blank' : undefined}
                     rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-muted/50 border border-border/50 hover:border-primary/50 transition-all duration-300 group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-muted/50 border border-border hover:border-primary/50 transition-all duration-300 group"
                     initial={{ opacity: 0, x: -30 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.3 + index * 0.1 }}
                     whileHover={{ x: 10 }}
                   >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-colors">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                       <link.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -85,7 +85,7 @@ export const Contact = () => {
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: 0.5, type: "spring" }}
                 >
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-pink p-1 mx-auto mb-6">
+                  <div className="w-32 h-32 rounded-full bg-primary/20 border-2 border-primary/40 p-1 mx-auto mb-6">
                     <div className="w-full h-full rounded-full bg-card flex items-center justify-center">
                       <span className="text-5xl">👋</span>
                     </div>

@@ -51,11 +51,8 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        neon: {
-          cyan: "hsl(var(--neon-cyan))",
-          purple: "hsl(var(--neon-purple))",
-          pink: "hsl(var(--neon-pink))",
-          blue: "hsl(var(--neon-blue))",
+        cyan: {
+          DEFAULT: "hsl(var(--primary))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
