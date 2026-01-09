@@ -11,7 +11,7 @@ export const Achievements = () => {
     <section id="achievements" className="relative py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute top-1/2 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl -translate-y-1/2" />
+      <div className="absolute top-1/2 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
 
       <div className="container mx-auto px-6" ref={ref}>
         {/* Section header */}
@@ -25,7 +25,7 @@ export const Achievements = () => {
             Recognition
           </span>
           <h2 className="section-heading mt-4">
-            Achievements & <span className="neon-text">Leadership</span>
+            Achievements & <span className="text-primary neon-glow">Leadership</span>
           </h2>
         </motion.div>
 
@@ -38,8 +38,8 @@ export const Achievements = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center">
-                <Users className="w-7 h-7 text-primary-foreground" />
+              <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center">
+                <Users className="w-7 h-7 text-primary" />
               </div>
               <div>
                 <h3 className="text-xl font-display font-bold">{resumeData.leadership.role}</h3>
@@ -62,13 +62,13 @@ export const Achievements = () => {
               {resumeData.leadership.events.map((event, index) => (
                 <motion.div
                   key={event.name}
-                  className="flex justify-between items-center p-4 rounded-xl bg-muted/50 border border-border/50"
+                  className="flex justify-between items-center p-4 rounded-xl bg-muted/50 border border-border"
                   initial={{ opacity: 0, x: -20 }}
                   animate={isInView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.4 + index * 0.1 }}
                 >
                   <span className="font-medium">{event.name}</span>
-                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm">
+                  <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm border border-primary/20">
                     {event.participants} participants
                   </span>
                 </motion.div>
@@ -76,7 +76,7 @@ export const Achievements = () => {
             </div>
 
             {/* Achievement */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20">
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/20">
               <div className="flex items-start gap-3">
                 <Award className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <p className="text-sm text-muted-foreground">{resumeData.leadership.achievement}</p>
@@ -94,46 +94,46 @@ export const Achievements = () => {
             {/* Hackathon badge */}
             <div className="glass-card p-6 relative overflow-hidden group">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-pink to-neon-purple flex items-center justify-center">
-                  <Trophy className="w-8 h-8 text-primary-foreground" />
+                <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center">
+                  <Trophy className="w-8 h-8 text-primary" />
                 </div>
                 <div>
-                  <h4 className="text-2xl font-display font-bold neon-text">Top 3</h4>
+                  <h4 className="text-2xl font-display font-bold text-primary neon-glow">Top 3</h4>
                   <p className="text-muted-foreground">AI Hackathon Rank</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">24-hour challenge • AI-enhanced frontend architecture</p>
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-pink/10 to-neon-purple/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
 
             {/* Client satisfaction */}
             <div className="glass-card p-6 relative overflow-hidden group">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-blue flex items-center justify-center">
-                  <Star className="w-8 h-8 text-primary-foreground" />
+                <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center">
+                  <Star className="w-8 h-8 text-primary" />
                 </div>
                 <div>
-                  <h4 className="text-2xl font-display font-bold neon-text">4/5</h4>
+                  <h4 className="text-2xl font-display font-bold text-primary neon-glow">4/5</h4>
                   <p className="text-muted-foreground">Client Satisfaction Rating</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">Delivered high-priority projects 2 weeks ahead of schedule</p>
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-cyan/10 to-neon-blue/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
 
             {/* Features delivered */}
             <div className="glass-card p-6 relative overflow-hidden group">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-purple to-neon-pink flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center">
                   <span className="text-2xl">🚀</span>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-display font-bold neon-text">20+</h4>
+                  <h4 className="text-2xl font-display font-bold text-primary neon-glow">20+</h4>
                   <p className="text-muted-foreground">Features Delivered</p>
                   <p className="text-sm text-muted-foreground/70 mt-1">Major feature rollouts aligned with client requirements</p>
                 </div>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-neon-purple/10 to-neon-pink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           </motion.div>
         </div>

@@ -4,10 +4,10 @@ import { resumeData } from '@/data/resume';
 import { Users, CheckCircle, Trophy, Zap } from 'lucide-react';
 
 const metrics = [
-  { icon: Users, value: '500+', label: 'Enterprise Users', color: 'from-neon-cyan to-neon-blue' },
-  { icon: CheckCircle, value: '95%', label: 'Test Coverage', color: 'from-neon-purple to-neon-pink' },
-  { icon: Trophy, value: 'Top 3', label: 'Hackathon Rank', color: 'from-neon-pink to-neon-cyan' },
-  { icon: Zap, value: '35%', label: 'Performance Gain', color: 'from-neon-blue to-neon-purple' },
+  { icon: Users, value: '500+', label: 'Enterprise Users' },
+  { icon: CheckCircle, value: '95%', label: 'Test Coverage' },
+  { icon: Trophy, value: 'Top 3', label: 'Hackathon Rank' },
+  { icon: Zap, value: '35%', label: 'Performance Gain' },
 ];
 
 export const About = () => {
@@ -37,7 +37,7 @@ export const About = () => {
             About Me
           </motion.span>
           <h2 className="section-heading mt-4">
-            Building <span className="neon-text">Digital</span> Experiences
+            Building <span className="text-primary neon-glow">Digital</span> Experiences
           </h2>
         </motion.div>
 
@@ -64,14 +64,14 @@ export const About = () => {
               transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
               whileHover={{ y: -10, transition: { duration: 0.3 } }}
             >
-              {/* Icon with gradient background */}
-              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${metric.color} p-4 mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <metric.icon className="w-full h-full text-primary-foreground" />
+              {/* Icon with solid accent background */}
+              <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 p-4 mb-6 group-hover:scale-110 group-hover:bg-primary/30 transition-all duration-300">
+                <metric.icon className="w-full h-full text-primary" />
               </div>
               
               {/* Value */}
               <motion.h3
-                className="text-4xl font-display font-bold mb-2 neon-text"
+                className="text-4xl font-display font-bold mb-2 text-primary neon-glow"
                 initial={{ scale: 0.5 }}
                 animate={isInView ? { scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + index * 0.1, type: "spring" }}
@@ -83,7 +83,7 @@ export const About = () => {
               <p className="text-muted-foreground">{metric.label}</p>
               
               {/* Glow effect on hover */}
-              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${metric.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+              <div className="absolute inset-0 rounded-2xl bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.div>
           ))}
         </div>
@@ -96,14 +96,14 @@ export const About = () => {
           transition={{ duration: 0.6, delay: 0.8 }}
         >
           <div className="flex items-start gap-6">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center flex-shrink-0">
-              <span className="text-2xl font-bold text-primary-foreground">🎓</span>
+            <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center flex-shrink-0">
+              <span className="text-2xl">🎓</span>
             </div>
             <div>
               <h4 className="text-xl font-display font-bold mb-1">{resumeData.education.institution}</h4>
               <p className="text-primary mb-2">{resumeData.education.degree}</p>
               <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary">{resumeData.education.gpa}</span>
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">{resumeData.education.gpa}</span>
                 <span>{resumeData.education.duration}</span>
                 <span>{resumeData.education.location}</span>
               </div>

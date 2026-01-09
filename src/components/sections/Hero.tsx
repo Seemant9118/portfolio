@@ -43,7 +43,7 @@ export const Hero = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5, duration: 1, ease: "easeOut" }}
           >
-            <span className="neon-text">{resumeData.name}</span>
+            <span className="text-primary neon-glow">{resumeData.name}</span>
           </motion.h1>
           
           <motion.p

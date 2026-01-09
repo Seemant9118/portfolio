@@ -6,60 +6,58 @@
 
 @layer base {
   :root {
-    /* Deep midnight theme with electric accents */
-    --background: 222 47% 5%;
-    --foreground: 210 40% 98%;
+    /* Midnight Glass Theme — STRICT PALETTE */
+    --background: 210 30% 6%;           /* #0B0F14 */
+    --foreground: 216 20% 92%;          /* #E6EAF0 */
 
-    --card: 222 47% 8%;
-    --card-foreground: 210 40% 98%;
+    --card: 220 33% 11%;                /* #121826 */
+    --card-foreground: 216 20% 92%;     /* #E6EAF0 */
 
-    --popover: 222 47% 8%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 220 33% 11%;             /* #121826 */
+    --popover-foreground: 216 20% 92%;  /* #E6EAF0 */
 
-    --primary: 190 95% 55%;
-    --primary-foreground: 222 47% 5%;
+    --primary: 173 58% 56%;             /* #4FD1C5 Electric Cyan */
+    --primary-foreground: 210 30% 6%;   /* #0B0F14 */
 
-    --secondary: 250 90% 65%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 33% 14%;           /* Slightly lighter surface */
+    --secondary-foreground: 216 20% 92%;
 
-    --muted: 222 30% 15%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 220 33% 14%;               /* Surface variant */
+    --muted-foreground: 212 14% 65%;    /* #9AA4B2 Secondary Text */
 
-    --accent: 320 85% 60%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 173 58% 56%;              /* #4FD1C5 Electric Cyan */
+    --accent-foreground: 210 30% 6%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 216 20% 92%;
 
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 190 95% 55%;
+    --border: 217 29% 17%;              /* #1F2937 */
+    --input: 217 29% 17%;               /* #1F2937 */
+    --ring: 173 58% 56%;                /* #4FD1C5 */
 
     --radius: 0.75rem;
 
-    /* Custom colors for portfolio */
-    --neon-cyan: 190 95% 55%;
-    --neon-purple: 250 90% 65%;
-    --neon-pink: 320 85% 60%;
-    --neon-blue: 210 100% 60%;
+    /* Single accent color - Electric Cyan */
+    --electric-cyan: 173 58% 56%;
     
-    --gradient-primary: linear-gradient(135deg, hsl(190 95% 55%) 0%, hsl(250 90% 65%) 50%, hsl(320 85% 60%) 100%);
-    --gradient-card: linear-gradient(135deg, hsl(222 47% 10% / 0.8) 0%, hsl(222 47% 15% / 0.6) 100%);
-    --gradient-glow: radial-gradient(circle at center, hsl(190 95% 55% / 0.3) 0%, transparent 70%);
+    /* Glass effects */
+    --glass-bg: linear-gradient(135deg, hsl(220 33% 11% / 0.8) 0%, hsl(220 33% 14% / 0.6) 100%);
+    --glass-border: hsl(217 29% 17%);
     
-    --shadow-neon: 0 0 30px hsl(190 95% 55% / 0.3), 0 0 60px hsl(190 95% 55% / 0.1);
+    /* Shadows - cyan glow only */
     --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
-    --shadow-glow: 0 0 40px hsl(190 95% 55% / 0.2);
+    --shadow-glow: 0 0 30px hsl(173 58% 56% / 0.15);
+    --shadow-glow-hover: 0 0 40px hsl(173 58% 56% / 0.25);
 
     /* Sidebar variables */
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 190 95% 55%;
-    --sidebar-primary-foreground: 222 47% 5%;
-    --sidebar-accent: 222 30% 15%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 222 30% 18%;
-    --sidebar-ring: 190 95% 55%;
+    --sidebar-background: 220 33% 11%;
+    --sidebar-foreground: 216 20% 92%;
+    --sidebar-primary: 173 58% 56%;
+    --sidebar-primary-foreground: 210 30% 6%;
+    --sidebar-accent: 220 33% 14%;
+    --sidebar-accent-foreground: 216 20% 92%;
+    --sidebar-border: 217 29% 17%;
+    --sidebar-ring: 173 58% 56%;
   }
 }
 
@@ -84,8 +82,8 @@
 
 @layer components {
   .glass-card {
-    @apply relative overflow-hidden rounded-2xl border border-white/10;
-    background: linear-gradient(135deg, hsl(222 47% 10% / 0.7) 0%, hsl(222 47% 15% / 0.5) 100%);
+    @apply relative overflow-hidden rounded-2xl border border-border;
+    background: var(--glass-bg);
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-card);
   }
@@ -93,40 +91,37 @@
   .glass-card::before {
     content: '';
     @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500;
-    background: linear-gradient(135deg, hsl(190 95% 55% / 0.1) 0%, hsl(250 90% 65% / 0.05) 100%);
+    background: hsl(173 58% 56% / 0.05);
   }
 
   .glass-card:hover::before {
     @apply opacity-100;
   }
 
-  .neon-text {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .text-accent-glow {
+    @apply text-primary;
+    text-shadow: 0 0 20px hsl(173 58% 56% / 0.5);
   }
 
   .neon-glow {
     text-shadow: 
-      0 0 10px hsl(190 95% 55% / 0.8),
-      0 0 20px hsl(190 95% 55% / 0.5),
-      0 0 40px hsl(190 95% 55% / 0.3);
+      0 0 10px hsl(173 58% 56% / 0.6),
+      0 0 20px hsl(173 58% 56% / 0.4),
+      0 0 40px hsl(173 58% 56% / 0.2);
   }
 
   .btn-primary {
-    @apply relative px-8 py-4 rounded-xl font-semibold text-primary-foreground overflow-hidden transition-all duration-300;
-    background: var(--gradient-primary);
-    box-shadow: var(--shadow-neon);
+    @apply relative px-8 py-4 rounded-xl font-semibold text-primary-foreground bg-primary overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-glow);
   }
 
   .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 50px hsl(190 95% 55% / 0.5), 0 0 100px hsl(190 95% 55% / 0.2);
+    box-shadow: var(--shadow-glow-hover);
   }
 
   .btn-outline {
-    @apply relative px-8 py-4 rounded-xl font-semibold text-foreground border-2 border-primary/50 overflow-hidden transition-all duration-300;
+    @apply relative px-8 py-4 rounded-xl font-semibold text-foreground border border-primary/40 overflow-hidden transition-all duration-300;
     background: transparent;
   }
 
@@ -141,39 +136,42 @@
   }
 
   .section-heading {
-    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground;
   }
 
   .skill-orb {
-    @apply relative flex items-center justify-center rounded-full border border-primary/30;
-    background: radial-gradient(circle at center, hsl(222 47% 12%) 0%, hsl(222 47% 8%) 100%);
-    box-shadow: inset 0 0 20px hsl(190 95% 55% / 0.1), 0 0 30px hsl(190 95% 55% / 0.1);
+    @apply relative flex items-center justify-center rounded-full border border-primary/30 bg-card;
+    box-shadow: inset 0 0 20px hsl(173 58% 56% / 0.05), 0 0 20px hsl(173 58% 56% / 0.1);
   }
 
   .timeline-line {
     @apply absolute left-1/2 top-0 w-px h-full -translate-x-1/2;
-    background: linear-gradient(to bottom, transparent, hsl(190 95% 55% / 0.5), transparent);
+    background: linear-gradient(to bottom, transparent, hsl(173 58% 56% / 0.4), transparent);
   }
 
   .grid-bg {
     background-image: 
-      linear-gradient(hsl(190 95% 55% / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(190 95% 55% / 0.03) 1px, transparent 1px);
+      linear-gradient(hsl(173 58% 56% / 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(173 58% 56% / 0.02) 1px, transparent 1px);
     background-size: 50px 50px;
   }
 }
 
 @layer utilities {
   .text-glow-sm {
-    text-shadow: 0 0 10px hsl(190 95% 55% / 0.5);
+    text-shadow: 0 0 10px hsl(173 58% 56% / 0.4);
   }
 
   .text-glow-lg {
-    text-shadow: 0 0 20px hsl(190 95% 55% / 0.8), 0 0 40px hsl(190 95% 55% / 0.4);
+    text-shadow: 0 0 20px hsl(173 58% 56% / 0.6), 0 0 40px hsl(173 58% 56% / 0.3);
   }
 
   .border-glow {
-    box-shadow: 0 0 15px hsl(190 95% 55% / 0.3), inset 0 0 15px hsl(190 95% 55% / 0.1);
+    box-shadow: 0 0 15px hsl(173 58% 56% / 0.2), inset 0 0 10px hsl(173 58% 56% / 0.05);
+  }
+
+  .text-secondary {
+    @apply text-muted-foreground;
   }
 }
 
@@ -197,32 +195,20 @@
   }
 }
 
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 /* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(222 47% 8%);
+  background: hsl(220 33% 11%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(190 95% 55% / 0.3);
+  background: hsl(173 58% 56% / 0.3);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(190 95% 55% / 0.5);
+  background: hsl(173 58% 56% / 0.5);
 }

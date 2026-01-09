@@ -17,10 +17,11 @@ export const Navigation = () => {
   const [activeSection, setActiveSection] = useState('hero');
   const { scrollY } = useScroll();
   
+  // Midnight Glass background: #0B0F14 → hsl(210, 30%, 6%)
   const backgroundColor = useTransform(
     scrollY,
     [0, 100],
-    ['hsla(222, 47%, 5%, 0)', 'hsla(222, 47%, 5%, 0.9)']
+    ['hsla(210, 30%, 6%, 0)', 'hsla(210, 30%, 6%, 0.95)']
   );
   
   const backdropBlur = useTransform(
@@ -71,7 +72,7 @@ export const Navigation = () => {
             {/* Logo */}
             <motion.a
               href="#hero"
-              className="text-xl font-display font-bold neon-text"
+              className="text-xl font-display font-bold text-primary neon-glow"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#hero');
@@ -154,7 +155,7 @@ export const Navigation = () => {
                 href={link.href}
                 className={`block py-3 px-4 rounded-lg text-lg font-medium transition-colors ${
                   activeSection === link.href.replace('#', '')
-                    ? 'bg-primary/10 text-primary'
+                    ? 'bg-primary/10 text-primary border border-primary/20'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                 }`}
                 onClick={(e) => {
